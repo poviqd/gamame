@@ -8,7 +8,6 @@ const props = defineProps({
   height: { type: Number, required: true },
   index: { type: Number, default: 0 },
   variant: { type: String, default: 'floor' },
-  falling: { type: Boolean, default: false },
 })
 
 const SPRITE_BASE = `${import.meta.env.BASE_URL}assets/sprites/`
@@ -28,7 +27,7 @@ const style = computed(() => ({
 </script>
 
 <template>
-  <div class="gs-floor" :class="[`is-${variant}`, { 'is-falling': falling }]" :style="style">
+  <div class="gs-floor" :class="`is-${variant}`" :style="style">
     <div class="gs-floor-body">
       <img class="gs-floor-sprite" :src="spriteSrc" alt="" draggable="false" />
     </div>

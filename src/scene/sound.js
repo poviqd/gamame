@@ -31,11 +31,14 @@ export const soundEnabled = ref(readInitialState())
 
 let audioPaused = false
 const activeAudios = new Set()
+const preloaded = []
 
 function preloadAll() {
+  if (preloaded.length) return
   Object.values(SOUND_PATHS).forEach((src) => {
     const audio = new Audio(src)
     audio.preload = 'auto'
+    preloaded.push(audio)
   })
 }
 

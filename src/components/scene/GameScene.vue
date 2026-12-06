@@ -127,7 +127,6 @@ watch(paused, (value) => setAudioPaused(value))
             :width="activeRect.width"
             :height="activeRect.height"
             :index="floors.length"
-            :falling="phase === 'dropping'"
           />
           <EffectsLayer :floor-count="floors.length" />
         </div>
