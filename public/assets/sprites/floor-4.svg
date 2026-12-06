@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 28">
+  <rect x="0.5" y="0.5" width="219" height="27" rx="3" fill="#5284e0" stroke="#1d2740" stroke-width="1" />
+  <rect x="1" y="1" width="218" height="4" rx="2" fill="#8cb4ff" />
+  <rect x="1" y="23" width="218" height="4" rx="2" fill="#355fb5" />
+  <g stroke="#1f2a44" stroke-width="1">
+    <rect x="14" y="8" width="24" height="12" rx="1.5" fill="#ffe794" />
+    <rect x="46" y="8" width="24" height="12" rx="1.5" fill="#cceeff" />
+    <rect x="78" y="8" width="24" height="12" rx="1.5" fill="#ffe794" />
+    <rect x="118" y="8" width="24" height="12" rx="1.5" fill="#cceeff" />
+    <rect x="150" y="8" width="24" height="12" rx="1.5" fill="#cceeff" />
+    <rect x="182" y="8" width="24" height="12" rx="1.5" fill="#ffe794" />
+  </g>
+</svg>

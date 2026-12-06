@@ -1,0 +1,404 @@
+.gs-viewport {
+  --gs-ink: #1d2740;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #8fd3ff;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+.gs-viewport *,
+.gs-viewport *::before,
+.gs-viewport *::after {
+  box-sizing: border-box;
+}
+
+.gs-viewport.is-paused *,
+.gs-viewport.is-paused *::before,
+.gs-viewport.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+.gs-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gs-sky {
+  position: absolute;
+  inset: 0;
+  background-color: #8fd3ff;
+  background-size: cover;
+  background-position: center;
+}
+
+.gs-sun {
+  position: absolute;
+  right: 12%;
+  top: 9%;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.gs-clouds {
+  position: absolute;
+  inset: 0;
+}
+
+.gs-cloud {
+  position: absolute;
+  left: 0;
+  width: 130px;
+  height: auto;
+  opacity: 0.95;
+  animation: gs-drift var(--dur) linear var(--delay) infinite;
+}
+
+.gs-cloud.c1 {
+  top: 14%;
+  --dur: 110s;
+  --delay: -30s;
+}
+
+.gs-cloud.c2 {
+  top: 27%;
+  scale: 0.7;
+  --dur: 150s;
+  --delay: -90s;
+}
+
+.gs-cloud.c3 {
+  top: 40%;
+  scale: 0.55;
+  --dur: 190s;
+  --delay: -140s;
+}
+
+@keyframes gs-drift {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(calc(100vw + 200px));
+  }
+}
+
+.gs-skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: auto 100%;
+}
+
+.gs-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform-origin: 50% 100%;
+}
+
+.gs-shaker {
+  position: absolute;
+  inset: 0;
+}
+
+.gs-shaker.gs-shake-a {
+  animation: gs-shake-a 0.38s linear;
+}
+
+.gs-shaker.gs-shake-b {
+  animation: gs-shake-b 0.38s linear;
+}
+
+@keyframes gs-shake-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-9px, 3px, 0); }
+  30% { transform: translate3d(8px, -3px, 0); }
+  45% { transform: translate3d(-6px, 2px, 0); }
+  60% { transform: translate3d(5px, -2px, 0); }
+  80% { transform: translate3d(-2px, 1px, 0); }
+}
+
+@keyframes gs-shake-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-9px, 3px, 0); }
+  30% { transform: translate3d(8px, -3px, 0); }
+  45% { transform: translate3d(-6px, 2px, 0); }
+  60% { transform: translate3d(5px, -2px, 0); }
+  80% { transform: translate3d(-2px, 1px, 0); }
+}
+
+.gs-world {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.gs-ground {
+  position: absolute;
+  left: -4000px;
+  width: calc(100% + 8000px);
+  top: 0;
+  height: 260px;
+  background-color: #3d4459;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  background-size: auto 96px;
+}
+
+.gs-floor {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  will-change: transform;
+}
+
+.gs-floor-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+.gs-floor-sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.gs-floor.is-active .gs-floor-body {
+  filter: drop-shadow(0 8px 10px rgba(20, 30, 60, 0.28));
+}
+
+.gs-floor.gs-settle .gs-floor-body {
+  animation: gs-settle 0.34s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes gs-settle {
+  0% { transform: scale(1.04, 0.82); }
+  45% { transform: scale(0.98, 1.06); }
+  100% { transform: scale(1, 1); }
+}
+
+.gs-crane {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gs-crane-beam {
+  position: absolute;
+  left: -4000px;
+  width: calc(100% + 8000px);
+  height: 16px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  background-size: auto 100%;
+}
+
+.gs-crane-cables {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+.gs-crane-trolley {
+  position: absolute;
+  width: 48px;
+  height: 14px;
+  object-fit: fill;
+  transform: translateX(-50%);
+}
+
+.gs-hook-swing {
+  position: absolute;
+  width: 0;
+  height: 54px;
+  transform-origin: 50% 0;
+}
+
+.gs-hook-swing.is-kick {
+  animation: gs-hook-swing 0.7s ease-out;
+}
+
+.gs-hook-cable {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2.5px;
+  height: 32px;
+  background: var(--gs-ink);
+}
+
+.gs-crane-hook {
+  position: absolute;
+  left: 0;
+  top: 28px;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  transform: translateX(-50%);
+}
+
+@keyframes gs-hook-swing {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(9deg); }
+  45% { transform: rotate(-6deg); }
+  70% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.gs-fx {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+  animation: gs-life var(--life, 1s) linear forwards;
+}
+
+@keyframes gs-life {
+  from { opacity: 1; }
+  to { opacity: 1; }
+}
+
+.gs-drop-ring {
+  position: absolute;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  object-fit: contain;
+  animation: gs-ring 0.32s ease-out forwards;
+}
+
+.gs-drop-ring.l {
+  left: 20%;
+}
+
+.gs-drop-ring.r {
+  left: 80%;
+}
+
+@keyframes gs-ring {
+  from { transform: scale(0.3); opacity: 1; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+.gs-dust {
+  position: absolute;
+  bottom: -4px;
+  left: var(--ox);
+  width: var(--s);
+  height: var(--s);
+  margin-left: calc(var(--s) / -2);
+  object-fit: contain;
+  animation: gs-dust 0.55s ease-out var(--delay, 0ms) both;
+}
+
+@keyframes gs-dust {
+  from { transform: translate(0, 0) scale(0.6); opacity: 0.95; }
+  to { transform: translate(var(--dx), var(--dy)) scale(1.5); opacity: 0; }
+}
+
+.gs-glow {
+  position: absolute;
+  inset: -3px;
+  border-radius: 5px;
+  border: 3px solid #ffd23f;
+  box-shadow: 0 0 18px 6px rgba(255, 210, 63, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.8);
+  animation: gs-glow 0.7s ease-out forwards;
+}
+
+@keyframes gs-glow {
+  from { opacity: 1; transform: scale(1, 1); }
+  to { opacity: 0; transform: scale(1.18, 1.9); }
+}
+
+.gs-star {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  object-fit: contain;
+  animation: gs-star 0.8s ease-out both;
+}
+
+@keyframes gs-star {
+  from { transform: translate(0, 0) rotate(0deg) scale(0.4); opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+
+.gs-label {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 2px 0 var(--gs-ink), 2px 0 0 var(--gs-ink), -2px 0 0 var(--gs-ink), 0 -2px 0 var(--gs-ink),
+    2px 2px 0 var(--gs-ink), -2px -2px 0 var(--gs-ink), 2px -2px 0 var(--gs-ink), -2px 2px 0 var(--gs-ink);
+  animation: gs-label 1s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.gs-label.perfect {
+  color: #ffd23f;
+}
+
+.gs-label.miss {
+  color: #ff5a5f;
+}
+
+@keyframes gs-label {
+  0% { transform: translate(calc(-50% + var(--shift, 0px)), 12px) scale(0.6); opacity: 0; }
+  20% { transform: translate(calc(-50% + var(--shift, 0px)), -4px) scale(1.15); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--shift, 0px)), -46px) scale(1); opacity: 0; }
+}
+
+.gs-ghost {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  animation: gs-ghost 0.95s cubic-bezier(0.4, 0, 0.9, 0.6) forwards;
+}
+
+@keyframes gs-ghost {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  to { transform: translate3d(calc(var(--drift) * 1px), 520px, 0) rotate(calc(var(--rot) * 1deg)); opacity: 0; }
+}
+
+.gs-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255, 60, 60, 0) 45%, rgba(255, 60, 60, 0.55) 100%);
+  animation: gs-flash 0.5s ease-out forwards;
+}
+
+@keyframes gs-flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
