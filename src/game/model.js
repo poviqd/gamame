@@ -46,9 +46,9 @@ export function createGameModel() {
         return BASE_HEIGHT + placedFloorsHeight;
     }
 
-    function createFloor() {
+    function createFloor(x = 0) {
         return {
-            x: 0,
+            x,
             y: getTowerTop() + HOVER_GAP,
             width: FLOOR_WIDTH,
             height: FLOOR_HEIGHT
@@ -99,8 +99,7 @@ export function createGameModel() {
 
             falling = false;
             fallSpeed = 0;
-            direction = 1;
-            activeFloor.value = createFloor();
+            activeFloor.value = createFloor(floor.x);
 
             return { outcome: 'missed' };
         }
@@ -122,8 +121,7 @@ export function createGameModel() {
 
         falling = false;
         fallSpeed = 0;
-        direction = 1;
-        activeFloor.value = createFloor();
+        activeFloor.value = createFloor(floor.x);
 
         return { outcome };
     }

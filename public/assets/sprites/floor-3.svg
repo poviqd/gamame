@@ -1,11 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 28">
-  <rect x="0.5" y="0.5" width="219" height="27" rx="3" fill="#46c2a5" stroke="#1d2740" stroke-width="1" />
-  <rect x="1" y="1" width="218" height="4" rx="2" fill="#85e6cf" />
-  <rect x="1" y="23" width="218" height="4" rx="2" fill="#2e967d" />
-  <g fill="#d6fcff" stroke="#23314d" stroke-width="1">
-    <rect x="12" y="7" width="44" height="14" rx="2" />
-    <rect x="64" y="7" width="44" height="14" rx="2" />
-    <rect x="116" y="7" width="44" height="14" rx="2" />
-    <rect x="168" y="7" width="40" height="14" rx="2" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <defs>
+    <linearGradient id="mint-wall" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#71ddc1" />
+      <stop offset="1" stop-color="#37af9c" />
+    </linearGradient>
+    <linearGradient id="mint-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e3fcff" />
+      <stop offset="1" stop-color="#80d5e2" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="160" height="100" fill="url(#mint-wall)" stroke="#263149" stroke-width="2" />
+  <rect x="2" y="3" width="156" height="10" rx="3" fill="#a3f0d9" stroke="#263149" stroke-width="2" />
+  <path d="M7 7H153" stroke="#e4fff3" stroke-width="2" />
+  <path d="M5 16H155" stroke="#258c83" stroke-width="2" opacity=".6" />
+
+  <g stroke="#263149" stroke-width="2">
+    <g>
+      <rect x="13" y="22" width="38" height="51" rx="3" fill="#287f79" />
+      <rect x="16" y="25" width="32" height="45" rx="2" fill="url(#mint-glass)" stroke="none" />
+      <path d="M32 25V70M16 48H48" stroke="#3c6171" stroke-width="2" />
+      <path d="M19 29V43M36 29V43" stroke="#fff" stroke-width="2" opacity=".8" />
+    </g>
+    <g>
+      <rect x="61" y="22" width="38" height="51" rx="3" fill="#287f79" />
+      <rect x="64" y="25" width="32" height="45" rx="2" fill="url(#mint-glass)" stroke="none" />
+      <path d="M80 25V70M64 48H96" stroke="#3c6171" stroke-width="2" />
+      <path d="M67 29V43M84 29V43" stroke="#fff" stroke-width="2" opacity=".8" />
+    </g>
+    <g>
+      <rect x="109" y="22" width="38" height="51" rx="3" fill="#287f79" />
+      <rect x="112" y="25" width="32" height="45" rx="2" fill="url(#mint-glass)" stroke="none" />
+      <path d="M128 25V70M112 48H144" stroke="#3c6171" stroke-width="2" />
+      <path d="M115 29V43M132 29V43" stroke="#fff" stroke-width="2" opacity=".8" />
+    </g>
   </g>
+
+  <path d="M8 75H152" stroke="#effff6" stroke-width="3" />
+  <path d="M10 80H150M17 76V85M39 76V85M59 76V85M81 76V85M101 76V85M123 76V85M143 76V85" stroke="#1f625f" stroke-width="2" />
+  <rect x="5" y="86" width="150" height="3" rx="1.5" fill="#b0f1d8" />
+  <rect x="3" y="90" width="154" height="5" fill="#2e8f80" />
+  <path d="M5 92H155" stroke="#72d3b4" stroke-width="2" />
 </svg>

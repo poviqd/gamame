@@ -1,13 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 28">
-  <rect x="0.5" y="0.5" width="219" height="27" rx="3" fill="#e86f52" stroke="#1d2740" stroke-width="1" />
-  <rect x="1" y="1" width="218" height="4" rx="2" fill="#f9a48e" />
-  <rect x="1" y="23" width="218" height="4" rx="2" fill="#bf4f36" />
-  <g fill="#b5efff" stroke="#27324d" stroke-width="1">
-    <rect x="14" y="8" width="24" height="12" rx="1.5" />
-    <rect x="46" y="8" width="24" height="12" rx="1.5" />
-    <rect x="78" y="8" width="24" height="12" rx="1.5" />
-    <rect x="118" y="8" width="24" height="12" rx="1.5" />
-    <rect x="150" y="8" width="24" height="12" rx="1.5" />
-    <rect x="182" y="8" width="24" height="12" rx="1.5" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <defs>
+    <linearGradient id="coral-wall" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#f58d70" />
+      <stop offset="1" stop-color="#d9584b" />
+    </linearGradient>
+    <linearGradient id="coral-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c8f4ff" />
+      <stop offset="1" stop-color="#72c5e4" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="160" height="100" fill="url(#coral-wall)" stroke="#263149" stroke-width="2" />
+  <path d="M5 13H155M5 87H155" stroke="#a93f3d" stroke-width="2" opacity=".55" />
+  <rect x="2" y="3" width="156" height="10" rx="3" fill="#ffb49a" stroke="#263149" stroke-width="2" />
+  <path d="M6 7H154" stroke="#ffe0c8" stroke-width="2" opacity=".9" />
+  <rect x="5" y="15" width="7" height="70" rx="2" fill="#a93f3d" opacity=".3" />
+  <rect x="148" y="15" width="7" height="70" rx="2" fill="#a93f3d" opacity=".3" />
+
+  <g stroke="#263149" stroke-width="2">
+    <g>
+      <rect x="14" y="22" width="25" height="56" rx="3" fill="#8e3940" />
+      <rect x="17" y="25" width="19" height="50" rx="2" fill="url(#coral-glass)" stroke="none" />
+      <path d="M26.5 25V75M17 50H36" stroke="#31516b" stroke-width="2" />
+      <path d="M20 29V45M29 29V45" stroke="#effcff" stroke-width="2" opacity=".8" />
+      <path d="M12 78H41" stroke="#ffe0c8" stroke-width="3" />
+    </g>
+    <g>
+      <rect x="50" y="22" width="25" height="56" rx="3" fill="#8e3940" />
+      <rect x="53" y="25" width="19" height="50" rx="2" fill="url(#coral-glass)" stroke="none" />
+      <path d="M62.5 25V75M53 50H72" stroke="#31516b" stroke-width="2" />
+      <path d="M56 29V45M65 29V45" stroke="#effcff" stroke-width="2" opacity=".8" />
+      <path d="M48 78H77" stroke="#ffe0c8" stroke-width="3" />
+    </g>
+    <g>
+      <rect x="86" y="22" width="25" height="56" rx="3" fill="#8e3940" />
+      <rect x="89" y="25" width="19" height="50" rx="2" fill="url(#coral-glass)" stroke="none" />
+      <path d="M98.5 25V75M89 50H108" stroke="#31516b" stroke-width="2" />
+      <path d="M92 29V45M101 29V45" stroke="#effcff" stroke-width="2" opacity=".8" />
+      <path d="M84 78H113" stroke="#ffe0c8" stroke-width="3" />
+    </g>
+    <g>
+      <rect x="122" y="22" width="25" height="56" rx="3" fill="#8e3940" />
+      <rect x="125" y="25" width="19" height="50" rx="2" fill="url(#coral-glass)" stroke="none" />
+      <path d="M134.5 25V75M125 50H144" stroke="#31516b" stroke-width="2" />
+      <path d="M128 29V45M137 29V45" stroke="#effcff" stroke-width="2" opacity=".8" />
+      <path d="M120 78H149" stroke="#ffe0c8" stroke-width="3" />
+    </g>
   </g>
+
+  <rect x="3" y="88" width="154" height="7" fill="#bc4b42" />
+  <path d="M5 91H155" stroke="#f79a7d" stroke-width="2" opacity=".75" />
 </svg>
