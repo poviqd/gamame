@@ -8,24 +8,41 @@ import {
     HOVER_GAP,
     WORLD_WIDTH
 } from '../scene/config';
+import { ScoreProgress, isPerfectPlacement } from './progress';
 
 export function createGameModel() {
+    const progress = new ScoreProgress();
     const floors = reactive([]);
     const activeFloor = ref(null);
+    const height = ref(0);
+    const score = ref(0);
+    const streak = ref(0);
+    const milestone = ref(null);
     const bestHeight = ref(0);
     const bestScore = ref(0);
+
+    let milestoneSeq = 0;
     let direction = 1;
-    const speed = 180;
     let falling = false;
     let fallSpeed = 0;
     const gravity = 1800;
 
+    function syncProgress() {
+        const snap = progress.getSnapshot();
+        height.value = snap.height;
+        score.value = snap.score;
+        streak.value = snap.streak;
+        bestHeight.value = snap.bestHeight;
+        bestScore.value = snap.bestScore;
+    }
+
+    syncProgress();
 
     function getTowerTop() {
         const placedFloorsHeight = floors.reduce(
             (total, floor) => total + floor.height,
             0
-        )
+        );
         return BASE_HEIGHT + placedFloorsHeight;
     }
 
@@ -35,7 +52,7 @@ export function createGameModel() {
             y: getTowerTop() + HOVER_GAP,
             width: FLOOR_WIDTH,
             height: FLOOR_HEIGHT
-        }
+        };
     }
 
     function reset() {
@@ -43,6 +60,9 @@ export function createGameModel() {
         direction = 1;
         falling = false;
         fallSpeed = 0;
+        progress.reset();
+        milestone.value = null;
+        syncProgress();
         activeFloor.value = createFloor();
     }
 
@@ -73,27 +93,41 @@ export function createGameModel() {
         const placedFloor = { ...floor };
 
         if (!hasHorizontalOverlap(floor, support)) {
+            progress.recordPlacement('missed');
+            syncProgress();
             feedback.miss(placedFloor);
 
             falling = false;
             fallSpeed = 0;
             direction = 1;
             activeFloor.value = createFloor();
-            
+
             return { outcome: 'missed' };
         }
 
+        const outcome = isPerfectPlacement(placedFloor, support) ? 'perfect' : 'landed';
+        const step = progress.recordPlacement(outcome);
+        syncProgress();
+
+        if (step.milestone !== null) {
+            milestone.value = { id: ++milestoneSeq, floor: step.milestone };
+        }
+
         floors.push(placedFloor);
-        feedback.land(placedFloor);
+        if (outcome === 'perfect') {
+            feedback.perfect(placedFloor);
+        } else {
+            feedback.land(placedFloor);
+        }
 
         falling = false;
         fallSpeed = 0;
         direction = 1;
         activeFloor.value = createFloor();
 
-        return { outcome: 'landed' };
+        return { outcome };
     }
-    
+
     function update(dt) {
         const floor = activeFloor.value;
 
@@ -102,14 +136,14 @@ export function createGameModel() {
             fallSpeed += gravity * dt;
             floor.y -= fallSpeed * dt;
 
-            if (floor.y <= getTowerTop()){
+            if (floor.y <= getTowerTop()) {
                 return placeFloor();
             }
 
             return null;
         }
 
-        floor.x += direction * speed * dt;
+        floor.x += direction * progress.speed * dt;
 
         const maxX = WORLD_WIDTH - floor.width;
 
@@ -136,13 +170,24 @@ export function createGameModel() {
         return true;
     }
 
+    function finishRound() {
+        const result = progress.finishRound();
+        syncProgress();
+        return result;
+    }
+
     return {
         floors,
         activeFloor,
+        height,
+        score,
+        streak,
+        milestone,
         bestHeight,
         bestScore,
-        reset, 
+        reset,
         update,
-        drop
-    }
+        drop,
+        finishRound
+    };
 }

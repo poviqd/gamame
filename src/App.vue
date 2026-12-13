@@ -1,19 +1,20 @@
 <script setup>
 import { computed } from 'vue'
 import GameScene from './components/scene/GameScene.vue'
+import GameHud from './components/GameHud.vue'
 import SoundToggle from './components/SoundToggle.vue'
 import PauseButton from './components/PauseButton.vue'
 import MenuScreen from './components/screens/MenuScreen.vue'
 import PauseScreen from './components/screens/PauseScreen.vue'
 import ResultScreen from './components/screens/ResultScreen.vue'
 import './game/screens.css'
-import { PHASE } from './game/constants'
+import { MAX_MISSES, PHASE } from './game/constants'
 import { useGameFlow } from './game/useGameFlow'
 import { useGameInput } from './game/useGameInput'
 import { createGameModel } from './game/model'
 
 const model = createGameModel()
-const { floors, activeFloor, bestHeight, bestScore } = model
+const { floors, activeFloor, height, score, streak, milestone, bestHeight, bestScore } = model
 
 const game = useGameFlow(model)
 const { state, commands, inRound } = game
@@ -29,6 +30,16 @@ const isResult = computed(() => state.phase === PHASE.GAME_OVER && state.showRes
     <div class="game-area" @pointerdown="onAreaPointerDown">
       <GameScene :floors="floors" :active-floor="activeFloor" :phase="state.phase" />
     </div>
+
+    <GameHud
+      v-if="inRound || isPaused"
+      :height="height ?? floors.length"
+      :score="score ?? 0"
+      :streak="streak ?? 0"
+      :misses="state.misses"
+      :max-misses="MAX_MISSES"
+      :milestone="milestone ?? null"
+    />
 
     <div v-if="inRound" class="game-corner left">
       <PauseButton @pause="commands.pause" />
