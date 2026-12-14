@@ -1,10 +1,18 @@
 <script setup>
+import { ref } from 'vue'
 import GameOverlay from './GameOverlay.vue'
+
+const playerName = ref('')
 
 defineProps({
   result: { type: Object, required: true },
 })
-defineEmits(['restart', 'menu'])
+
+const emit = defineEmits(['restart', 'menu', 'submit'])
+
+function submitResult(){
+  emit('submit', playerName.value)
+}
 </script>
 
 <template>
@@ -29,7 +37,17 @@ defineEmits(['restart', 'menu'])
       </div>
     </dl>
 
+    <label>
+      Введи имя для таблицы лидеров
+      <input
+        v-model="playerName"
+        type="text"
+        placeholder="Me$Ene7_T0P228"
+        />
+      </label>
+      
     <div class="gm-actions">
+      <button type="button" class="gm-btn" @click="submitResult">Сохранить</button>
       <button type="button" class="gm-btn gm-btn-primary" data-autofocus @click="$emit('restart')">Ещё раз</button>
       <button type="button" class="gm-btn" @click="$emit('menu')">В меню</button>
     </div>

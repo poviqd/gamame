@@ -5,7 +5,7 @@ defineProps({
   bestHeight: { type: Number, default: 0 },
   bestScore: { type: Number, default: 0 },
 })
-defineEmits(['play'])
+defineEmits(['play', 'leaderboard'])
 </script>
 
 <template>
@@ -18,7 +18,8 @@ defineEmits(['play'])
     </p>
 
     <button type="button" class="gm-btn gm-btn-primary" data-autofocus @click="$emit('play')">Играть</button>
-
+    <button type="button" class="gm-btn" @click="$emit('leaderboard')">Таблица лидеров</button>
+    
     <ul class="gm-hints">
       <li><kbd>Space</kbd> / <kbd>Enter</kbd> / клик / касание — сбросить этаж</li>
       <li><kbd>P</kbd> / <kbd>Esc</kbd> — пауза</li>

@@ -1,10 +1,12 @@
 <script setup>
-import { computed } from 'vue'
+import { submitScore, getLeaderboard } from './api/leaderboard'
+import { computed, ref } from 'vue'
 import GameScene from './components/scene/GameScene.vue'
 import GameHud from './components/GameHud.vue'
 import SoundToggle from './components/SoundToggle.vue'
 import PauseButton from './components/PauseButton.vue'
 import MenuScreen from './components/screens/MenuScreen.vue'
+import LeaderboardScreen from './components/screens/LeaderboardScreen.vue'
 import PauseScreen from './components/screens/PauseScreen.vue'
 import ResultScreen from './components/screens/ResultScreen.vue'
 import './game/screens.css'
@@ -23,6 +25,44 @@ const { onAreaPointerDown } = useGameInput(game)
 const isMenu = computed(() => state.phase === PHASE.MENU)
 const isPaused = computed(() => state.phase === PHASE.PAUSED)
 const isResult = computed(() => state.phase === PHASE.GAME_OVER && state.showResult)
+
+const showLeaderboard = ref(false)
+const leaderboardRecords = ref([])
+
+async function openLeaderboard() {
+  try {
+    const response = await getLeaderboard()
+
+    if (!response.ok) {
+      throw new Error(`Django ответил со статусом ${response.status}`)
+    }
+
+    leaderboardRecords.value = response.data.records
+    showLeaderboard.value = true
+  } catch (error) {
+    console.error('Не удалось загрузить таблицу лидеров:', error)
+  }
+}
+
+function closeLeaderboard() {
+  showLeaderboard.value = false
+}
+
+async function handleScoreSubmit(playerName) {
+  const result = state.result
+
+  try {
+    const response = await submitScore({
+      playerName,
+      score: result.score,
+      height: result.height,
+    })
+
+    console.log('Ответ Django:', response)
+  } catch (error) {
+    console.error('Не удалось сохранить результат:', error)
+  }
+}
 </script>
 
 <template>
@@ -48,9 +88,10 @@ const isResult = computed(() => state.phase === PHASE.GAME_OVER && state.showRes
       <SoundToggle />
     </div>
 
-    <MenuScreen v-if="isMenu" :best-height="bestHeight" :best-score="bestScore" @play="commands.start" />
+    <MenuScreen v-if="isMenu && !showLeaderboard" :best-height="bestHeight" :best-score="bestScore" @play="commands.start" @leaderboard="openLeaderboard"/>
+    <LeaderboardScreen v-else-if="isMenu && showLeaderboard" :records="leaderboardRecords" @back="closeLeaderboard"/>
     <PauseScreen v-else-if="isPaused" @resume="commands.resume" @menu="commands.toMenu" />
-    <ResultScreen v-else-if="isResult" :result="state.result" @restart="commands.restart" @menu="commands.toMenu" />
+    <ResultScreen v-else-if="isResult" :result="state.result" @restart="commands.restart" @menu="commands.toMenu" @submit="handleScoreSubmit"/>
   </div>
 </template>
 
