@@ -1,4 +1,5 @@
 import { reactive, ref } from 'vue';
+import { StatsTracker } from './stats';
 import { feedback } from '../scene/feedbackBus';
 import {
     BASE_HEIGHT,
@@ -11,6 +12,8 @@ import {
 import { ScoreProgress, isPerfectPlacement } from './progress';
 
 export function createGameModel() {
+    const statsTracker = new StatsTracker();
+    const stats = ref(statsTracker.getSummary());
     const progress = new ScoreProgress();
     const floors = reactive([]);
     const activeFloor = ref(null);
@@ -56,6 +59,7 @@ export function createGameModel() {
     }
 
     function reset() {
+        statsTracker.resetRound();
         floors.splice(0);
         direction = 1;
         falling = false;
@@ -94,6 +98,7 @@ export function createGameModel() {
 
         if (!hasHorizontalOverlap(floor, support)) {
             progress.recordPlacement('missed');
+            statsTracker.recordPlacement('missed');
             syncProgress();
             feedback.miss(placedFloor);
 
@@ -106,6 +111,7 @@ export function createGameModel() {
 
         const outcome = isPerfectPlacement(placedFloor, support) ? 'perfect' : 'landed';
         const step = progress.recordPlacement(outcome);
+        statsTracker.recordPlacement(outcome);
         syncProgress();
 
         if (step.milestone !== null) {
@@ -170,10 +176,16 @@ export function createGameModel() {
 
     function finishRound() {
         const result = progress.finishRound();
+        statsTracker.finishRound(result);
+        stats.value = statsTracker.getSummary();
         syncProgress();
         return result;
     }
 
+    function clearStats() {
+        stats.value = statsTracker.clear();
+    }
+    
     return {
         floors,
         activeFloor,
@@ -183,6 +195,8 @@ export function createGameModel() {
         milestone,
         bestHeight,
         bestScore,
+        stats,
+        clearStats,
         reset,
         update,
         drop,

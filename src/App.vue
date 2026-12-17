@@ -14,9 +14,10 @@ import { MAX_MISSES, PHASE } from './game/constants'
 import { useGameFlow } from './game/useGameFlow'
 import { useGameInput } from './game/useGameInput'
 import { createGameModel } from './game/model'
+import StatsScreen from './components/screens/StatsScreen.vue'
 
 const model = createGameModel()
-const { floors, activeFloor, height, score, streak, milestone, bestHeight, bestScore } = model
+const { floors, activeFloor, height, score, streak, milestone, bestHeight, bestScore, stats, clearStats } = model
 
 const game = useGameFlow(model)
 const { state, commands, inRound } = game
@@ -28,6 +29,16 @@ const isResult = computed(() => state.phase === PHASE.GAME_OVER && state.showRes
 
 const showLeaderboard = ref(false)
 const leaderboardRecords = ref([])
+const showStats = ref(false)
+
+function openStats() {
+  showLeaderboard.value = false
+  showStats.value = true
+}
+
+function closeStats() {
+  showStats.value = false
+}
 
 async function openLeaderboard() {
   try {
@@ -88,8 +99,8 @@ async function handleScoreSubmit(playerName) {
       <SoundToggle />
     </div>
 
-    <MenuScreen v-if="isMenu && !showLeaderboard" :best-height="bestHeight" :best-score="bestScore" @play="commands.start" @leaderboard="openLeaderboard"/>
-    <LeaderboardScreen v-else-if="isMenu && showLeaderboard" :records="leaderboardRecords" @back="closeLeaderboard"/>
+    <MenuScreen v-if="isMenu && !showLeaderboard && !showStats" :best-height="bestHeight" :best-score="bestScore" @play="commands.start" @leaderboard="openLeaderboard" @stats="openStats"/>    <LeaderboardScreen v-else-if="isMenu && showLeaderboard" :records="leaderboardRecords" @back="closeLeaderboard"/>
+    <StatsScreen v-else-if="isMenu && showStats" :stats="stats" @back="closeStats" @clear="clearStats"/>
     <PauseScreen v-else-if="isPaused" @resume="commands.resume" @menu="commands.toMenu" />
     <ResultScreen v-else-if="isResult" :result="state.result" @restart="commands.restart" @menu="commands.toMenu" @submit="handleScoreSubmit"/>
   </div>
