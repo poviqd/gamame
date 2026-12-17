@@ -1,7 +1,7 @@
 from django.db import models
 
 class ScoreRecord(models.Model):
-    player_name = models.CharField(max_length=30)
+    player_name = models.CharField(max_length=30, unique=True)
     score = models.PositiveIntegerField()
     height = models.PositiveIntegerField()
     created_at = models.DateTimeField(auto_now_add=True)

@@ -47,11 +47,13 @@ def submit_score(request):
     if not player_name or len(player_name) > 30:
         return JsonResponse({'error': 'Имя должно содержать от 1 до 30 символов'}, status=400)
 
-    record = ScoreRecord.objects.create(
+    record = ScoreRecord.objects.update_or_create(
+        defaults={
+            "score": score,
+            "height": height
+        },
         player_name = player_name,
-        score = score,
-        height = height
-    )
+    )[0]
 
     return JsonResponse({
         'id': record.id,
